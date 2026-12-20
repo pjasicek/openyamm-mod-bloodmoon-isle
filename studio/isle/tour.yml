@@ -12,3 +12,5 @@ shots:
   - {name: aerial-north, position: [0, 11000, 3200], yaw: -1.5708, pitch: -0.55}
   - {name: ridge, position: [-3500, 3500, 400], yaw: -2.57, pitch: 0.05}
   - {name: shrine-night, position: [0, 1200, 380], yaw: -1.5708, pitch: 0.02, commands: ["time set 23:30"]}
+  - {name: ghouls-shrine, position: [-1000, -1200, 520], yaw: -2.135, pitch: -0.08, commands: ["time set 13:00"]}
+  - {name: ghouls-trees, position: [-3000, -800, 520], yaw: -2.141, pitch: -0.08}

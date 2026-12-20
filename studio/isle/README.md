@@ -8,7 +8,7 @@ outdoor sections after it); `oymap schema sketch` and `oymap schema plan` print 
 The island lies in the middle of a 128 by 128 cell terrain, surrounded by sea. A boat lands the party at a pier on
 the north shore. A road runs south over the island to a stone shrine whose door leads into The House of the Blood
 Moon (`bloodmoon.blv`, project `../house`). A cult camp is in the east and a rocky ridge in the west. Monsters are
-the dungeon's three: Skeleton Warrior, Cleric Moon and Wight.
+Skeleton Warriors, Clerics of the Moon and the mod's own Blood Moon Ghouls.
 
 ## Files
 
@@ -20,7 +20,7 @@ the dungeon's three: Skeleton Warrior, Cleric Moon and Wight.
 | `make_heights.py` | hand | writes `heights.grid.rows` in `sketch.yml` from a coast polygon and three hills |
 | `atmosphere.yml` | hand | sky theme, rain, daily fog chances, fog tint, ground mist |
 | `playtest.yml` | hand | headless scenario: land, walk to the door, enter the dungeon, come back, sail away |
-| `tour.yml` | hand | engine-native screenshot tour (10 shots, HUD off) |
+| `tour.yml` | hand | engine-native screenshot tour (12 shots, HUD off) |
 | `ids.lock.yml` | `oymap build` | event, chest, sound and map variable numbers; keep it so numbers stay stable |
 | `.oymap/` | oymap | lock log and last-seen state; git-ignored |
 
@@ -68,8 +68,10 @@ without it.
     step 6), `continent: 2`.
   - `encounter_chance: 10`, `treasure_level: 3`, `trap_dice: 2`, `perception_difficulty: 3`,
     `lock_difficulty: 3`, `refill_days: 336`, `music: 21`, `environment: PLAINS`.
-  - Three encounter slots: Skeleton Warrior (weight 45, 1-3 per marker), Cleric Moon (35, 1-2), Wight (20, 1-2),
-    all tier 1. Slot numbers 1, 2, 3 are what `sketch.yml` areas and `plan.yml` populations name.
+  - Three encounter slots: Skeleton Warrior (weight 45, 1-3 per marker), Cleric Moon (35, 1-2), both tier 1, and
+    the mod's Bloodmoon Ghoul (20, 1-2, tier 2). Slot numbers 1, 2, 3 are what `sketch.yml` areas and `plan.yml`
+    populations name. A slot names a monster family by its picture name without the tier letter, the mod's own
+    as the game's (Studio does not check slot names; the game finds the mod's family once the mod is on).
 - `neighbours:` are the map's ways out. `exit:evenmorn` goes to `out09.odm` at (15616, 6390, 193), the pier the
   shipped boat routes use. `exit:house` goes to `bloodmoon.blv` at (-2816, 0, 0), the dungeon's porch.
 
@@ -105,9 +107,12 @@ without it.
   - Decorations: torches `dec06` (they light the road and the door at night), skull piles `sklplrev`,
     skull `7dec20`, statue `7dec54`, campfire `dec24`, cauldron `7dec03`, wood `7dec12`, barrel `7dec32`,
     bodies `corpse04`, `dec05`.
-- `areas`: five `encounter` areas (`slot`, `count`, `circle`), one `items` area, one `keep_clear` round the pier.
+- `areas`: six `encounter` areas (`slot`, `count`, `circle`; the two `pop:shrine_ghouls` circles are one
+  population of two groups, south-west of the shrine), one `items` area, one `keep_clear` round the pier.
 - `actors`: two hostile Clerics of the Moon at the shrine door. `relations`: the party's foes (214-216) are hostile
-  to the party; the skeleton and wight families are friendly to them both ways.
+  to the party; the skeleton and wight families are friendly to them both ways. Outdoor actors and relations can
+  name only the game's monsters (Studio reads the outdoor tables from `assets_dev`), so the ghouls come from
+  slot 3 here; a mod's monsters are friendly to every other monster unless a relation says otherwise.
 - `sounds`: surf loops north and south. `events`: a once-only arrival text on a timer.
 
 Outdoors a decoration is drawn only if `assets_dev/engine/models/decorations.yml` binds a 3D model to its name
@@ -202,8 +207,9 @@ SDL_AUDIODRIVER=dummy tools/run_game.sh --isolated isle_tour --world mm7 --map b
     --set video.vsync=true --set "debug.screenshot_tour_path=$PWD/$o/shots/tour.yml"
 ```
 
-The tour turns the HUD off (`render hud off`), sets 13:00 and takes ten shots: pier, two overviews, the shrine
-door from the road and close up, the camp twice, an aerial view from the north, the ridge, and the shrine at 23:30.
+The tour turns the HUD off (`render hud off`), sets 13:00 and takes twelve shots: pier, two overviews, the shrine
+door from the road and close up, the camp twice, an aerial view from the north, the ridge, the shrine at 23:30
+and the two ghoul packs at 13:00.
 Shot positions are map units; `yaw` is radians (0 east, -1.5708 south). Look at every shot: nothing floating or
 sunk, the door and roads visible. Views from far away or high up show a strong haze; ground-level views are clear.
 
@@ -212,5 +218,6 @@ sunk, the door and roads visible. Views from far away or high up show a strong h
 - `oymap validate`: no issues. `oymap build`: built with the 4 expected warnings. `oymap install`: done.
 - Audit: the five boat errors described in step 7, nothing else.
 - Headless playtest: 27 of 27 steps passed.
-- Tour: ten shots looked at; decorations stand on the ground, the shrine door and the roads are visible.
+- Tour: twelve shots looked at; decorations stand on the ground, the shrine door and the roads are visible, the
+  ghouls stand at their markers.
 - Not done: an outdoor lighting bake (`tools/lighting/bake_outdoor.py`); the map uses the game's runtime lighting.

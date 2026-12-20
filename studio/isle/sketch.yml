@@ -1,18 +1,18 @@
-format: 0
+format: 1
 grid: 512
 map_cells: 128
 notes: "Cells of 512 map units on the 128 x 128 map, [x, y], x east and y south from the north-west corner. Map units: x = (cell x - 64) * 512, y = (64 - cell y) * 512. The island spans cells 45 to 83 east-west and 45 to 79 north-south; sea everywhere else."
 frame:
   playable: [19, 19, 90, 90]
   rim:
-    - {side: north, form: level, height: 0, notes: Open sea to the map's edge.}
-    - {side: east, form: level, height: 0, notes: Open sea to the map's edge.}
-    - {side: south, form: level, height: 0, notes: Open sea to the map's edge.}
-    - {side: west, form: level, height: 0, notes: Open sea to the map's edge.}
+    - {key: rim1, side: north, form: level, height: 0, notes: Open sea to the map's edge.}
+    - {key: rim2, side: east, form: level, height: 0, notes: Open sea to the map's edge.}
+    - {key: rim3, side: south, form: level, height: 0, notes: Open sea to the map's edge.}
+    - {key: rim4, side: west, form: level, height: 0, notes: Open sea to the map's edge.}
   edge: {height: 0}
 heights:
   points:
-    - {at: [64, 46], h: 64, notes: The pier's landward end on the beach.}
+    - {key: point1, at: [64, 46], h: 64, notes: The pier's landward end on the beach.}
   grid:
     step: 4
     unit: 32
@@ -32,15 +32,18 @@ water:
       polygon: [[0, 62], [45, 62], [47, 68], [50, 73], [55, 77], [61, 79], [68, 79], [74, 76], [79, 72], [82, 67], [83, 62], [128, 62], [128, 128], [0, 128]]
       notes: "South half of the sea, from row 62 round the island's south coast."
 roads:
-  - link: link:pier_road
+  - key: road1
+    link: link:pier_road
     line: [[64, 46.5], [64, 52], [64, 57]]
     width: road
     surface: pebbles
-  - link: link:shrine_road
+  - key: road2
+    link: link:shrine_road
     line: [[64, 57], [64, 62], [64, 66.5]]
     width: road
     surface: cobbles
-  - link: link:camp_path
+  - key: road3
+    link: link:camp_path
     line: [[64, 57], [69, 58], [72.5, 59.5]]
     width: lane
     surface: dirt
@@ -70,7 +73,7 @@ areas:
     count: 2
     slot: 2
     circle: {at: [70, 61], r: 1.5}
-  - id: pop:shrine_wights
+  - id: pop:shrine_ghouls
     kind: encounter
     count: 1
     slot: 3
@@ -83,6 +86,12 @@ areas:
   - id: zone:pier
     kind: keep_clear
     circle: {at: [64, 47], r: 2}
+  - id: pop:shrine_ghouls
+    kind: encounter
+    count: 1
+    slot: 3
+    circle: {at: [57, 69], r: 1.5}
+    notes: "The second pack of the shrine's ghouls, under the south-west trees."
 scatter:
   - id: scatter:ne_woods
     kinds:
@@ -131,12 +140,15 @@ scatter:
     spacing: 1
     circle: {at: [64, 71], r: 3}
 ground:
-  - material: grass
+  - key: zone1
+    material: grass
     polygon: [[45, 62], [46, 56], [49, 51], [54, 47], [60, 45], [68, 45], [74, 47], [79, 51], [82, 56], [83, 62], [82, 67], [79, 72], [74, 76], [68, 79], [61, 79], [55, 77], [50, 73], [47, 68]]
-  - material: wasteland
+  - key: zone2
+    material: wasteland
     polygon: [[60, 64], [68, 64], [69, 69], [67, 72], [61, 72], [59, 69]]
     notes: Blighted ground round the shrine.
-  - material: wasteland
+  - key: zone3
+    material: wasteland
     polygon: [[70, 57], [78, 57], [79, 62], [75, 65], [71, 63]]
     notes: Blighted ground round the cult camp.
 structures:
@@ -164,7 +176,7 @@ structures:
     windows: none
     facing: n
     parts:
-      - {id: hall, at: [192, 192], size: [1152, 768], porches: [{wall: n, bays: [3, 5], depth: 256, height: 352, posts: 48, form: portico, columns: 2, pediment: gable}], wall_height: 384, roof: gable, ridge_along: ns}
+      - {id: hall, at: [192, 192], size: [1152, 768], porches: [{key: porch1, wall: n, bays: [3, 5], depth: 256, height: 352, posts: 48, form: portico, columns: 2, pediment: gable}], wall_height: 384, roof: gable, ridge_along: ns}
       - {id: tower, at: [448, 320], size: [640, 512], wall_height: 768, roof: hip, roof_height: 448}
     door:
       bay: 4
@@ -209,9 +221,9 @@ structures:
     kind: sign
     at: [65.2, 56.2]
     arms:
-      - {title: South to the House of the Blood Moon, toward: s}
-      - {title: East to the camp, toward: e}
-      - {title: North to the pier, toward: n}
+      - {key: arm1, title: South to the House of the Blood Moon, toward: s}
+      - {key: arm2, title: East to the camp, toward: e}
+      - {key: arm3, title: North to the pier, toward: n}
   - id: thing:hut
     kind: building
     at: [76, 56.5]
@@ -220,7 +232,6 @@ structures:
     windows: none
     facing: w
     title: Vela's Hut
-    # The mod's house 2001 (tables/houses.yml), where Sister Vela gives and takes the quest.
     house: 2001
   - id: thing:campfire
     kind: decoration

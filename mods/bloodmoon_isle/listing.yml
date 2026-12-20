@@ -4,9 +4,10 @@ summary: "Example mod: a small island, a dungeon and one quest, made to show how
 example: true
 description: |
   Bloodmoon Isle is OpenYAMM's example content mod. It is small and not a full adventure: its files show how a mod
-  adds maps, a quest, items, an NPC and a boat route.
+  adds maps, a quest, items, NPCs, monsters, an adventurer, a boat route, a script and a translation.
 
-  It adds an island south of Evenmorn Island, a dungeon under its shrine and one quest from Sister Vela. Take
+  It adds an island south of Evenmorn Island, a dungeon under its shrine, the Blood Moon Ghouls that haunt both and
+  one quest from Sister Vela. Once it is done, Ysolde the moon hunter, in Evenmorn's tavern, joins the party. Take
   Evenmorn's boat on a Monday or a Thursday, or light the signal brazier on Evenmorn's beach.
 
   It needs the Might and Magic VII world.
@@ -15,8 +16,11 @@ adds:
   - "The House of the Blood Moon, a dungeon"
   - "Sister Vela's quest"
   - "Two items: the Moonsilver Blade and the Blood Moon Seal"
-  - "A boat route and a signal brazier on Evenmorn Island"
-tags: [quest, map, dungeon, outdoor, items, travel]
+  - "The Blood Moon Ghouls in three tiers, and Abbot Corvin, a named Revenant"
+  - "Ysolde the moon hunter, who joins the party"
+  - "A boat route, a signal brazier and an altar on Evenmorn Island"
+  - "A Czech translation"
+tags: [quest, map, dungeon, monsters, items, translation]
 preview: listing/preview.png
 gallery:
   - {image: listing/shrine.png, caption: "The shrine over the dungeon"}

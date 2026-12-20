@@ -1,4 +1,4 @@
-format: 0
+format: 1
 start:
   room: room:porch
   at: [-2816, 0]
@@ -385,7 +385,6 @@ chests:
     treasure_level: 5
     random_items: 5
     gold: 1650
-    # 14002 is the mod's Blood Moon Seal (tables/items.yml), the quest item Sister Vela asks for.
     items: [143, 29, 14002]
     trap_level: 6
 spawns:
@@ -401,6 +400,13 @@ spawns:
     slot: 1
     tier: c
     radius: 96
+  - id: spawn:ghouls
+    room: room:idol
+    at: [3328, 1664]
+    slot: 3
+    tier: b
+    radius: 96
+    notes: A pack of Blood Moon Ghouls (slot 3) round the idol.
   - id: spawn:north_dead
     room: room:north
     at: [-1960, 1248]
@@ -412,12 +418,6 @@ spawns:
     at: [-1960, -1248]
     slot: 1
     tier: b
-    radius: 96
-  - id: spawn:wights
-    room: room:idol
-    at: [3328, 1664]
-    slot: 3
-    tier: a
     radius: 96
 monsters:
   - id: monster:deacon
@@ -438,12 +438,6 @@ monsters:
     at: [664, -1740]
     facing: w
     hostile: true
-  - id: monster:first_dead
-    room: room:well
-    monster: 421
-    at: [-320, -224]
-    facing: e
-    hostile: true
   - id: monster:high_guard
     room: room:walk
     monster: 399
@@ -459,12 +453,6 @@ monsters:
     group: 61
     hp: 360
     leash: 1600
-  - id: monster:last_dead
-    room: room:well
-    monster: 421
-    at: [320, 192]
-    facing: w
-    hostile: true
   - id: monster:low_guard
     room: room:walk
     monster: 399
@@ -476,6 +464,12 @@ monsters:
     monster: 214
     at: [-1400, 1368]
     facing: s
+    hostile: true
+  - id: monster:ossuary_ghoul
+    room: room:well
+    monster: Bloodmoon Ghoul A
+    at: [-320, -224]
+    facing: e
     hostile: true
   - id: monster:retainer0
     room: room:nave
@@ -489,6 +483,16 @@ monsters:
     at: [3024, 576]
     facing: w
     hostile: true
+  - id: monster:revenant
+    room: room:well
+    monster: Bloodmoon Ghoul C
+    at: [320, 192]
+    facing: w
+    hostile: true
+    group: 62
+    hp: 264
+    name: Abbot Corvin
+    notes: "The cult's first abbot, risen: the mod's Revenant boss (tables/placed_monster_names.yml 2001); scripts/revenant.lua observes its death by group 62."
   - id: monster:scribe
     room: room:library
     monster: 215

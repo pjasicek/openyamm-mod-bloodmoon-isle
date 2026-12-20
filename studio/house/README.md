@@ -14,14 +14,16 @@ square of the plan spans 192 units.
 - The party enters from the west, from the isle's shrine door. The pool divides two chapels. Press the eye at the far
   end of each chapel, in either order; the seals on the east wall of the court change to show which locks have
   released.
-- The court spans 2,112 by 1,920 units. The shaft drops 512 units to an optional ossuary with two wights. The winged
-  eye on its north wall returns the party; the library ledger explains the return and the hidden tithe.
+- The court spans 2,112 by 1,920 units. The shaft drops 512 units to an optional ossuary: a Blood Moon Ghast and
+  Abbot Corvin, a Blood Moon Revenant with a name of its own (the mod's boss). The winged eye on its north wall
+  returns the party; the library ledger explains the return and the hidden tithe.
 - Climb the eastern stairs and open the gate. The galleries descend to two approaches to the guardian. To the north,
   the chalice heals once and poisons on further use. To the south, the lever by the cages disarms the fire grate. The
   distillery is a side room.
 - Defeat the 360 HP Devil Worker, then use the altar under the skull ("break the pact"). The treasury opens beyond the
   four beds. Return by either gallery; the pool and court stay open throughout.
-- Fourteen placed monsters and five encounter markers draw on skeletons, Moon clerics, wights and the guardian. The
+- Fourteen placed monsters and five encounter markers draw on skeletons, Moon clerics, the mod's Blood Moon
+  Ghouls and the guardian. The
   dungeon has a 12 % rest encounter chance, map treasure level 4, Disarm 5, trap damage 2d20 and a 336-day refill.
 - The red dome is visible from the rim, the two wings have different light colours and the pit return is framed by
   violet torches. The exit panel spans the wall's trim on purpose.
@@ -38,7 +40,7 @@ square of the plan spans 192 units.
 
 The dungeon was first made as a stand-alone project whose west door led to Evenmorn Island. For the example mod it
 was copied (the authored files only: `project.yml`, `rooms.yml`, `objects.yml`, `wiring.yml`, `ids.lock.yml`,
-`lighting.json`, `playtest.yml`, `tour.yml`) and changed in five places:
+`lighting.json`, `playtest.yml`, `tour.yml`) and changed in six places:
 
 1. `project.yml`: the one neighbour leads to the isle by a named entrance instead of fixed coordinates:
 
@@ -61,9 +63,20 @@ was copied (the authored files only: `project.yml`, `rooms.yml`, `objects.yml`, 
 4. `wiring.yml`: the exit's `title: Return to Bloodmoon Isle`.
 5. `playtest.yml`: `id: example.bloodmoon_isle.house`, and its last step checks the isle:
    `assert: {map: bloodmoonisle.odm, party_position: {x: 0, y: -1024, radius: 160}}`.
+6. The mod's own monsters, the Blood Moon Ghouls (the mod's `tables/monster_*.yml`, 20401-20403), named as any
+   monster:
+   - `project.yml`: encounter slot 3 is `{monster: Bloodmoon Ghoul, tier: 1, ...}` (the family's picture name
+     without its tier letter), and `objects.yml` `spawn:ghouls` (tier b) draws from it round the idol;
+   - `objects.yml` places `monster:ossuary_ghoul` (`monster: Bloodmoon Ghoul A`) and `monster:revenant`
+     (`Bloodmoon Ghoul C`, `name: Abbot Corvin`, `group: 62`, `hp: 264`) in the ossuary. The name is the mod's own
+     row of the placed monsters' names (`tables/placed_monster_names.yml`, 2001), so the game shows it in full; the
+     group is what `scripts/revenant.lua` watches.
 
-`ids.lock.yml` was kept, so the dungeon keeps its event numbers (the exit is event 5) and its geometry builds to the
-same BLV bytes as before the copy.
+   Studio finds these names in the mount, where `pack.sh` first stages the mod's tables (`oymap mod stage <mod>
+   --assets assets_dev --mount <mount>`). `oymap edit` reads no mount: an edit that names a mod monster needs
+   `--allow-issues`, and `oymap validate --mount` checks it.
+
+`ids.lock.yml` was kept, so the dungeon keeps its event numbers (the exit is event 5).
 
 ## Build and install
 
@@ -97,7 +110,7 @@ o=output/bloodmoon_isle
 ## Lighting
 
 The mod's `maps/bloodmoon.lighting` is the bake of this BLV (`bloodmoon.blv` sha256
-`3d4015542434fdf371469721bf9e895812908e92bd6ae2b3a3c14c9ac0ece5e2`), made with this folder's `lighting.json` (world,
+`e2fc3d57beb33a17e324557dccdb9faea80129f9ec6bab7319a129bf98fa3c92`), made with this folder's `lighting.json` (world,
 map, texel size, samples, bounces, light size, ambient, the stained glass emitter; every field:
 `devdocs/INDOOR_BAKED_LIGHTING.md`, "Bake"). It stays valid while a new build gives the same bytes:
 
@@ -112,10 +125,10 @@ not load a bake that does not match the map) and prints these commands. To bake 
 ```bash
 stage=$(mktemp -d "$PWD/output/bloodmoon-bake.XXXXXX")
 ln -s "$PWD/assets_source" "$stage/assets_source"
-cp -al assets_dev "$stage/assets_dev"
-"$oy" install "$h" --build "$o/house_build" --root "$stage/assets_dev"
+cp -al assets_dev "$stage/assets"
+"$oy" install "$h" --build "$o/house_build" --root "$stage/assets"
 blender --background --factory-startup --python-exit-code 1 --python tools/lighting/bake_indoor.py -- \
-    --assets "$stage/assets_dev" --profile "$h/lighting.json" --output "$stage/bake"
+    --assets "$stage/assets" --profile "$h/lighting.json" --output "$stage/bake"
 cp "$stage/bake/bloodmoon.lighting" examples/mods/bloodmoon_isle/mods/bloodmoon_isle/maps/
 ```
 

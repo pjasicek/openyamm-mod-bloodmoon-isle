@@ -106,29 +106,6 @@ initial_state:
       attributes: 524288
       hp: 61
       hostility_type: 0
-      monster_info_id: 421
-      monster_id: 336
-      radius: 72
-      height: 171
-      move_speed: 180
-      position:
-        x: -320
-        y: -224
-        z: -512
-      initial_yaw_units: 0
-      sprite_ids: [0, 0, 0, 0]
-      sector_id: 22
-      current_action_animation: 0
-      carried_item_id: 0
-      group: 0
-      ally: 0
-      unique_name_index: 0
-    - actor_index: 4
-      name: ""
-      npc_id: 0
-      attributes: 524288
-      hp: 61
-      hostility_type: 0
       monster_info_id: 399
       monster_id: 336
       radius: 70
@@ -146,7 +123,7 @@ initial_state:
       group: 0
       ally: 0
       unique_name_index: 0
-    - actor_index: 5
+    - actor_index: 4
       name: ""
       npc_id: 0
       attributes: 524288
@@ -170,30 +147,7 @@ initial_state:
       group: 61
       ally: 0
       unique_name_index: 0
-    - actor_index: 6
-      name: ""
-      npc_id: 0
-      attributes: 524288
-      hp: 61
-      hostility_type: 0
-      monster_info_id: 421
-      monster_id: 336
-      radius: 72
-      height: 171
-      move_speed: 180
-      position:
-        x: 320
-        y: 192
-        z: -512
-      initial_yaw_units: 1024
-      sprite_ids: [0, 0, 0, 0]
-      sector_id: 22
-      current_action_animation: 0
-      carried_item_id: 0
-      group: 0
-      ally: 0
-      unique_name_index: 0
-    - actor_index: 7
+    - actor_index: 5
       name: ""
       npc_id: 0
       attributes: 524288
@@ -216,7 +170,7 @@ initial_state:
       group: 0
       ally: 0
       unique_name_index: 0
-    - actor_index: 8
+    - actor_index: 6
       name: ""
       npc_id: 0
       attributes: 524288
@@ -239,7 +193,30 @@ initial_state:
       group: 0
       ally: 0
       unique_name_index: 0
-    - actor_index: 9
+    - actor_index: 7
+      name: ""
+      npc_id: 0
+      attributes: 524288
+      hp: 40
+      hostility_type: 0
+      monster_info_id: 20401
+      monster_id: 200
+      radius: 55
+      height: 173
+      move_speed: 165
+      position:
+        x: -320
+        y: -224
+        z: -512
+      initial_yaw_units: 0
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 22
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 0
+      ally: 0
+      unique_name_index: 0
+    - actor_index: 8
       name: ""
       npc_id: 0
       attributes: 524288
@@ -262,7 +239,7 @@ initial_state:
       group: 0
       ally: 0
       unique_name_index: 0
-    - actor_index: 10
+    - actor_index: 9
       name: ""
       npc_id: 0
       attributes: 524288
@@ -285,6 +262,29 @@ initial_state:
       group: 0
       ally: 0
       unique_name_index: 0
+    - actor_index: 10
+      name: Abbot Corvin
+      npc_id: 0
+      attributes: 524288
+      hp: 264
+      hostility_type: 0
+      monster_info_id: 20403
+      monster_id: 520
+      radius: 55
+      height: 173
+      move_speed: 200
+      position:
+        x: 320
+        y: 192
+        z: -512
+      initial_yaw_units: 1024
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 22
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 62
+      ally: 0
+      unique_name_index: 2001
     - actor_index: 11
       name: ""
       npc_id: 0

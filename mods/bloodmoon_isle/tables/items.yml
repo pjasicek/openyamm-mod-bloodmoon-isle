@@ -1,8 +1,10 @@
-# Two new items on existing art: the reward, a sword (the Iron Longsword's icon, ground sprite and paperdoll
-# offsets), and the quest item, a seal (the Power Stone's icon and ground sprite). QuestItem keeps the seal out of
-# shops and random loot; it lies in the treasury chest of the dungeon (studio/house/objects.yml, chest:tithe).
+# Two new items: the reward, a sword with the mod's own icon and ground model (the Iron Longsword's recoloured by
+# source/make_blade.py, so it keeps that sword's paperdoll offsets and ground sprite; world_items/items.yml binds the
+# model), and the quest item, a seal on existing art (the Power Stone's icon and ground sprite). QuestItem keeps the
+# seal out of shops and random loot; it lies in the treasury chest of the dungeon (studio/house/objects.yml,
+# chest:tithe).
 - number: 14001
-  picture: item001
+  picture: bloodmoon_isle_moonsilver
   name: Moonsilver Blade
   value: 2500
   equip_stat: Weapon

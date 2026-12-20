@@ -1,9 +1,13 @@
 # The example content mod (examples/mods/bloodmoon_isle, devdocs/modding/README.md) played through: both ways in from
-# Evenmorn Island (the boat Sacred Sails' attached route, the signal brazier added to the shipped map), Sister Vela's
-# quest given and refused while the seal is missing, the seal looted from the dungeon's treasury chest, a save and a
-# load, the hand-in that takes the seal and gives the Moonsilver Blade, gold and experience once, with another item
-# on the cursor that goes back to the packs. Vela's quest marker (assert quest_marker, from the hand-in's generated
-# questHandIns metadata): none before the quest, grey once taken, gold with the seal, none once handed in.
+# Evenmorn Island (the boat Sacred Sails' attached route, the signal brazier added to the shipped map), the mod's
+# Blood Moon Ghouls at the isle's spawn markers, its altar on Evenmorn, Sister Vela's quest given and refused while the
+# seal is missing, the seal looted from the dungeon's treasury chest, a save and a load, the dungeon's ghouls and its
+# named Revenant whose death the mod's script observes, the hand-in that takes the seal and gives the Moonsilver
+# Blade, gold and experience once, with another item on the cursor that goes back to the packs, and Ysolde the moon
+# hunter recruited in Evenmorn's tavern once the pact is broken. Vela's quest marker
+# (assert quest_marker, from the hand-in's generated questHandIns metadata): none before the quest, grey once taken,
+# gold with the seal (on the isle's map door: the journal map's `?`), none once handed in. The Czech catalogue is
+# checked by a desktop run (--set gameplay.language=cs), as scenarios do not choose a language.
 #   ./build/game/openyamm --headless-run-scenario tests/scenarios/mods/bloodmoon_isle.yml --scenario-no-color
 id: mods.bloodmoon_isle
 title: "Content mods: the example mod Bloodmoon Isle, from Evenmorn's boat to Sister Vela's reward"
@@ -17,7 +21,7 @@ steps:
       start_map: out09.odm
   - setup_shortcut: {kind: immortal}
   - advance_runtime: {seconds: 0.5}
-  - console: {line: mods, expect_contains: "bloodmoon_isle 1.0.1: on, content mod"}
+  - console: {line: mods, expect_contains: "bloodmoon_isle 1.1.0: on, content mod"}
 
   # Evenmorn's boat sails to the isle too (tables/boat_routes.yml); the isle's own boat sails back.
   - lua_event: {source: "evt.EnterHouse(489)"}
@@ -26,9 +30,26 @@ steps:
   - select_topic: {match_label: "1 day to Bloodmoon Isle for 16 gold"}
   - advance_runtime: {seconds: 1, follow_map_move: true}
   - assert: {map: bloodmoonisle.odm}
+  # The isle's encounter slot 3 is the mod's Blood Moon Ghouls (studio/isle): ghouls at the shrine's and the dead
+  # trees' spawn markers (which tiers is the encounter's roll), and none of the MM7 Wights the slot held before.
+  - assert:
+      actor_count: {near: [-2144, -3008, 1200], min: 1}
+  - assert:
+      actor_count: {near: [-4128, -2560, 1200], min: 1}
+  - assert:
+      actor_count: {monster_id: 421, max: 0}
+  - assert:
+      actor_count: {monster_id: 422, max: 0}
+  - assert:
+      actor_count: {monster_id: 423, max: 0}
   - execute_event: {id: 5}
   - advance_runtime: {seconds: 1, follow_map_move: true}
   - assert: {map: out09.odm}
+
+  # The mod's altar on Evenmorn's south shore (maps/out09.yml, an addition to a shipped map), named on hover.
+  - set_pose: {map: out09.odm, x: 9240, y: -7380, z: 320, yaw: -1.5708, pitch_degrees: -10}
+  - advance_runtime: {seconds: 0.3}
+  - play_lua: {source: 'local name = hover(); if name ~= "Altar of the Blood Moon" then error("the crosshair names " .. name) end'}
 
   # The signal brazier the mod adds to Evenmorn Island (maps/out09.yml) rows the party over, any day.
   - press_interact:
@@ -75,11 +96,32 @@ steps:
   - assert:
       inventory_any_member: [{item_id: 14002, count: 1}]
 
+  # The dungeon's Blood Moon Ghouls (studio/house): placed ones and the ossuary's Revenant, a tier C ghoul under the
+  # name the mod gives it (tables/placed_monster_names.yml). Killing it runs the mod's script (scripts/revenant.lua):
+  # its own QBit, sound and status line, once.
+  - assert:
+      actor_count: {monster_id: 20401, min: 1}
+  - assert:
+      actor_count: {name: "Abbot Corvin", monster_id: 20403, min: 1, max: 1}
+  - assert: {qbit_clear: [140010]}
+  - damage_actor: {actor_index: 10, amount: 100000}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {qbit_set: [140010]}
+  - assert: {sound_played: {sound_id: 38001, min: 1, max: 1}}
+  - play_lua:
+      source: |
+        local shown = status()
+        assert(string.find(shown, "Abbot Corvin falls", 1, true), "no status line: " .. shown)
+  - advance_runtime: {seconds: 2}
+  - assert:
+      actor_visible: {actor_index: 10, current_hp: 0}
+
   # Back to Vela: the seal is taken and the reward given, once.
   - load_map: {map: bloodmoonisle.odm}
   - advance_runtime: {seconds: 0.5}
-  # With the seal, the marker turns gold.
-  - assert: {quest_marker: {house: 2001, state: ready}}
+  # With the seal, the marker turns gold, on the isle's map door too: the Studio-built script declares Vela's hut
+  # door (its enter_house context action), so the journal map draws the `?` there.
+  - assert: {quest_marker: {house: 2001, state: ready, map_door: true}}
   - console: {line: "gold add -1000000"}
   - assert: {gold: 0}
   # A full hand: another carried item on the cursor when the blade comes.
@@ -116,3 +158,18 @@ steps:
         assert(item_count(item) == recall("packed") + 1, "the held item is gone: " .. pack_items())
   # The reward's 1000 gold came.
   - assert: {gold: 1000}
+
+  # With the pact broken, Ysolde the moon hunter in Evenmorn's tavern (house 247) joins the party (hand-in 61005,
+  # `recruit: 7001`), with the mod's portrait and class.
+  - play_lua: {source: 'stow()'}
+  - load_map: {map: out09.odm}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event: {source: "evt.EnterHouse(247)"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {match_label: "Ysolde"}
+  - assert: {dialog: {active: true, action_label_present: "Join us"}}
+  - select_topic: {match_label: "Join us"}
+  - advance_runtime: {seconds: 0.5}
+  - play_lua:
+      source: |
+        assert(string.find(party(), "Ysolde"), "Ysolde did not join: " .. party())

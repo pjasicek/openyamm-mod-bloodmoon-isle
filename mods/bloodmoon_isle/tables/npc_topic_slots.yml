@@ -2,3 +2,6 @@
 - {target: engine:npc/7001, topics: 61001}
 - {target: engine:npc/7001, topics: 61002}
 - {target: engine:npc/7001, topics: 61003}
+# Ysolde's two.
+- {target: engine:npc/7002, topics: 61004}
+- {target: engine:npc/7002, topics: 61005}

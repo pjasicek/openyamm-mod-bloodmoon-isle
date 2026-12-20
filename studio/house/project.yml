@@ -19,7 +19,7 @@ map_stats:
   slots:
     - {monster: Skeleton Warrior, tier: 1, per_marker: [1, 2], weight: 45}
     - {monster: Cleric Moon, tier: 1, per_marker: [1, 2], weight: 35}
-    - {monster: Wight, tier: 1, per_marker: [1, 2], weight: 20}
+    - {monster: Bloodmoon Ghoul, tier: 1, per_marker: [1, 2], weight: 20}
 neighbours:
   - id: exit:isle
     to: bloodmoonisle.odm

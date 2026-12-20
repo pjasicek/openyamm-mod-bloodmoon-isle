@@ -11,3 +11,10 @@
   add: decoration
   decoration: dec04
   at: [9000, -2900, 32]
+# The cult's mark on Evenmorn's south shore: an altar of the Blood Moon (the mod's own decoration,
+# tables/decorations.yml) facing the sea towards the isle. The mod's monsters live on its own maps (Map Studio
+# projects); an `add: actor` or `add: spawn` here would place them on Evenmorn the same way.
+- id: moon_altar
+  add: decoration
+  decoration: bloodmoon_isle_moon_altar
+  at: [9240, -7780]

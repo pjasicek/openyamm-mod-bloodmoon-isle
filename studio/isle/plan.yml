@@ -31,7 +31,7 @@ spaces:
     kind: zone
     purpose: "The stone shrine over the dungeon's stair, on a low hill in the south."
     population:
-      - {id: pop:shrine_wights, slot: 3, groups: 1, per_marker: [1, 2]}
+      - {id: pop:shrine_ghouls, slot: 3, groups: 2, per_marker: [1, 2]}
   - id: zone:strand
     name: West strand
     kind: zone

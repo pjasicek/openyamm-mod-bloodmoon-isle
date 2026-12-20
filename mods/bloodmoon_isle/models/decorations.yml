@@ -1,0 +1,6 @@
+# The Blood Moon altar on outdoor maps (the engine's models/decorations.yml format): the mod's model, at the height of
+# the MM7 magic pedestal it is made from (dec64).
+decorations:
+  - name: bloodmoon_isle_moon_altar
+    model: assets/models/bloodmoon_isle_moon_altar.glb
+    height: 201

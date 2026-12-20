@@ -7,3 +7,6 @@
 - number: 140002
   text: You brought Sister Vela the Blood Moon Seal and broke the pact of the Blood Moon cult.
   notes: "Set by the hand-in of topic 61003."
+- number: 140010
+  text: You destroyed Abbot Corvin, the Revenant in the ossuary under the House of the Blood Moon.
+  notes: "Set by scripts/revenant.lua when the party kills it (mod.yml alias revenant_destroyed)."

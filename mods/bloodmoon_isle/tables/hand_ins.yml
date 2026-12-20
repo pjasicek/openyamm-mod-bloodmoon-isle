@@ -25,3 +25,11 @@
     Take this blade, and my thanks.
   not_ready_text: The seal lies in the treasury under the House of the Blood Moon. Bring it to me.
   show: quest_state
+
+# Ysolde joins once the pact is broken (roster.yml 7001): into the party, or to the Adventurer's Inn when it is full,
+# as the game's recruits do. The topic waits while she is with the party or at the inn.
+- topic: 61005
+  requires_qbits: [140002]
+  recruit: 7001
+  text: The moon is only a moon again. My bow is yours.
+  not_ready_text: Not while the moon is red. Break the cult's pact, and I will follow you anywhere.

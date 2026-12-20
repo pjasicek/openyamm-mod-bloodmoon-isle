@@ -23,3 +23,5 @@ shots:
   - {name: eclipse, position: [938, 0, 112], yaw: 3.14159, pitch: 0.14}
   - {name: rain, position: [-2080, 360, 0], yaw: -0.46, pitch: -0.11}
   - {name: ring, position: [-944, 396, 0], yaw: -0.42, pitch: 0.18}
+  - {name: ossuary, position: [-560, -560, -512], yaw: 0.711, pitch: 0.02}
+  - {name: idol-ghouls, position: [2400, 1500, 0], yaw: 0.24, pitch: 0.0}

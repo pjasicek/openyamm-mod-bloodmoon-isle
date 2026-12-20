@@ -38,6 +38,10 @@ fi
 
 mkdir -p "$builds" "$mount"
 
+# The mod's own records (its monsters, the placed monster's name) into the mount's tables, where the builds look
+# names up: the dungeon places the Blood Moon Ghouls.
+"$oy" mod stage "$mod" --assets "$assets" --mount "$mount" > /dev/null
+
 # Each project is validated, built into output/builds/<project id>/ and installed into the mount, where the next
 # project finds its entrances; an outdoor project's terrain materials are made from its build.
 dirs=()

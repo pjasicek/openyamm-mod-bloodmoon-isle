@@ -9,3 +9,10 @@
 - number: 61003
   title: The seal
   text: 0
+# Ysolde's: 61004 answers; 61005 is her recruit (hand_ins.yml).
+- number: 61004
+  title: The hunt
+  text: 61004
+- number: 61005
+  title: Join us
+  text: 0

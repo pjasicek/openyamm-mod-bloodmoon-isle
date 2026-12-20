@@ -21,9 +21,9 @@
   encounter2_difficulty: 1
   encounter2_count: 1-2
   encounter3_chance: 20
-  encounter3_picture: Wight
-  encounter3_monster: Wight
-  encounter3_difficulty: 1
+  encounter3_picture: Bloodmoon Ghoul
+  encounter3_monster: Bloodmoon Ghoul
+  encounter3_difficulty: 2
   encounter3_count: 1-2
   music_track: 21
   environment: PLAINS
@@ -48,8 +48,8 @@
   encounter2_difficulty: 1
   encounter2_count: 1-2
   encounter3_chance: 20
-  encounter3_picture: Wight
-  encounter3_monster: Wight
+  encounter3_picture: Bloodmoon Ghoul
+  encounter3_monster: Bloodmoon Ghoul
   encounter3_difficulty: 1
   encounter3_count: 1-2
   music_track: 28

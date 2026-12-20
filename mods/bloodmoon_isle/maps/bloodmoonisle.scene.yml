@@ -6394,6 +6394,16 @@ spawns:
     index: 2
     attributes: 0
     group: 0
+  - spawn_index: 10
+    position:
+      x: -4128
+      y: -2560
+      z: 288
+    radius: 32
+    type_id: 3
+    index: 3
+    attributes: 0
+    group: 0
 initial_state:
   location:
     respawn_count: 0

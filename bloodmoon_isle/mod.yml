@@ -1,0 +1,41 @@
+format: 2
+id: bloodmoon_isle
+name: Bloodmoon Isle
+version: "1.0.0"
+api: "1.0"
+save_schema: 1
+author: OpenYAMM
+description: >-
+  The example content mod (devdocs/modding/README.md): a new MM7 island south of Evenmorn with the House of the Blood
+  Moon under it, Sister Vela and her quest, two new items, a boat route and a signal brazier from Evenmorn Island.
+worlds: [mm7]
+idRanges:
+  maps: {begin: 9673, end: 9674}
+  qbits: {begin: 140001, end: 140099}
+  npcs: {begin: 7001, end: 7099}
+  npc_topics: {begin: 61001, end: 61099}
+  npc_texts: {begin: 61001, end: 61099}
+  houses: {begin: 2001, end: 2099}
+  items: {begin: 14001, end: 14099}
+  transport_locations: {begin: 900, end: 909}
+tables:
+  # The two new maps' rows (written by pack.sh from the Map Studio projects) and the isle's weather.
+  - {table: map_stats, append: tables/maps.yml}
+  - {table: bolster_maps, append: tables/bolster_maps.yml}
+  # The quest: its journal lines, the items, Sister Vela, her hut, her topics and what they do.
+  - {table: quests, append: tables/quests.yml}
+  - {table: items, append: tables/items.yml}
+  - {table: houses, append: tables/houses.yml}
+  - {table: npcs, append: tables/npcs.yml}
+  - {table: npcs, attach: tables/npc_topic_slots.yml}
+  - {table: npc_texts, append: tables/npc_texts.yml}
+  - {table: npc_topics, append: tables/npc_topics.yml}
+  - {table: hand_ins, append: tables/hand_ins.yml}
+  # The way in: Evenmorn's boat Sacred Sails gains a route to the isle.
+  - {table: transport_locations, append: tables/transport_locations.yml}
+  - {table: boat_routes, attach: tables/boat_routes.yml}
+maps:
+  - {world: mm7, file: bloodmoonisle.odm, kind: new}
+  - {world: mm7, file: bloodmoon.blv, kind: new}
+  # A second way in: a signal brazier on Evenmorn Island that calls a rowboat.
+  - {world: mm7, file: out09.odm, kind: overlay, operations: maps/out09.yml}

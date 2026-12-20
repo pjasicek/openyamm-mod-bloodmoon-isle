@@ -1,0 +1,7 @@
+# Sister Vela lives in her hut (house 2001). Her topics are attached in npc_topic_slots.yml, the same way a topic is
+# added to an NPC of the game: attach fills a free topic place and never touches the ones there.
+- number: 7001
+  name: Sister Vela
+  portrait: 1153
+  house: 2001
+  title: Moon Seer

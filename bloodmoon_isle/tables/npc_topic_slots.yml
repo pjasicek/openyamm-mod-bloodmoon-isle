@@ -1,0 +1,4 @@
+# Sister Vela's three topics, in the order she offers them.
+- {target: engine:npc/7001, topics: 61001}
+- {target: engine:npc/7001, topics: 61002}
+- {target: engine:npc/7001, topics: 61003}

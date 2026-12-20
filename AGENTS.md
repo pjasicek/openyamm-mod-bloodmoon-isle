@@ -1,7 +1,7 @@
 # Bloodmoon Isle: an OpenYAMM content mod
 
-The OpenYAMM core checkout is `../openyamm` (from this folder; set `OPENYAMM` if it is elsewhere, or clone
-https://github.com/pjasicek/openyamm there). Before any work read `../openyamm/devdocs/modding/README.md`, the modding
+The OpenYAMM core checkout is `../openyamm` (relative paths from this folder; set `OPENYAMM` if it is elsewhere, or
+clone https://github.com/pjasicek/openyamm there). Before any work read `../openyamm/devdocs/modding/README.md`, the modding
 root, and follow it.
 
 - `mods/bloodmoon_isle/`: the mod players install (`mod.yml`, `listing.yml`, `maps/`, `tables/`, `assets/`).

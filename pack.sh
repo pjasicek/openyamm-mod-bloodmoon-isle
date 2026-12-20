@@ -7,15 +7,17 @@
 #
 #   bash pack.sh
 #
-# OPENYAMM=<core checkout> says where the core is (default: ../openyamm from this folder). Needs Map Studio built there
-# (openyamm-studio/build.sh) and, for an outdoor project, python3 with PyYAML, NumPy, SciPy and Pillow.
+# OPENYAMM=<core checkout> says where the core is (default: ../openyamm, from this folder when relative). Needs Map Studio
+# built there (openyamm-studio/build.sh) and, for an outdoor project, python3 with PyYAML, NumPy, SciPy and Pillow.
 set -euo pipefail
 
 # The projects under studio/, in build order: a project whose arrivals name another project's entrance comes after it.
 projects=(isle house)
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-core="$(cd "${OPENYAMM:-$here/../openyamm}" && pwd)"
+core="${OPENYAMM:-../openyamm}"
+[[ "$core" == /* ]] || core="$here/$core"
+core="$(cd "$core" && pwd)"
 id=bloodmoon_isle
 oy="$core/openyamm-studio/build/oymap"
 assets="$core/assets_dev"

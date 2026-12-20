@@ -1,2 +1,5 @@
+/output/
 /dist/
+studio/*/build/
+studio/*/.oymap/
 __pycache__/

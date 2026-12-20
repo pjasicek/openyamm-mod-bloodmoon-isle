@@ -1,0 +1,28 @@
+# How the mod presents itself on the Mods screen and in the mod registry
+# (schema: openyamm-studio/schema/listing.schema.json).
+summary: "Example mod: a small island, a dungeon and one quest, made to show how content mods work."
+example: true
+description: |
+  Bloodmoon Isle is OpenYAMM's example content mod. It is small and not a full adventure: its files show how a mod
+  adds maps, a quest, items, an NPC and a boat route.
+
+  It adds an island south of Evenmorn Island, a dungeon under its shrine and one quest from Sister Vela. Take
+  Evenmorn's boat on a Monday or a Thursday, or light the signal brazier on Evenmorn's beach.
+
+  It needs the Might and Magic VII world.
+adds:
+  - "Bloodmoon Isle, an outdoor map"
+  - "The House of the Blood Moon, a dungeon"
+  - "Sister Vela's quest"
+  - "Two items: the Moonsilver Blade and the Blood Moon Seal"
+  - "A boat route and a signal brazier on Evenmorn Island"
+tags: [quest, map, dungeon, outdoor, items, travel]
+preview: listing/preview.png
+gallery:
+  - {image: listing/shrine.png, caption: "The shrine over the dungeon"}
+  - {image: listing/camp.png, caption: "The cult camp"}
+  - {image: listing/hut.png, caption: "Sister Vela's hut"}
+  - {image: listing/dungeon.png, caption: "A hall in the dungeon"}
+  - {image: listing/treasury.png, caption: "The treasury"}
+links:
+  source: "https://github.com/pjasicek/openyamm-mod-bloodmoon-isle"

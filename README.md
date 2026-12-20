@@ -1,51 +1,47 @@
-# Bloodmoon Isle: an OpenYAMM mod
+# Bloodmoon Isle: OpenYAMM's example content mod
 
-A cursed island off Evenmorn, the dungeon under its shrine and Sister Vela's quest, for Might and Magic VII's world
-in [OpenYAMM](https://github.com/pjasicek/openyamm).
+An example mod for [OpenYAMM](https://github.com/pjasicek/openyamm), made to show how content mods are built. It is
+small and not a full adventure: an island south of Evenmorn Island, a dungeon under its shrine and one quest, in the
+Might and Magic VII world.
 
-![The isle from the pier](bloodmoon_isle/listing/preview.png)
+![The isle from the pier](mods/bloodmoon_isle/listing/preview.png)
 
-- **Bloodmoon Isle**: a new outdoor map with a shrine, a cult camp, Vela's hut and three chests.
-- **The House of the Blood Moon**: a 24-room dungeon with doors, switches, traps and five chests.
-- **Sister Vela's quest**, with a journal entry and a reward: the Moonsilver Blade, gold and experience.
-- **Two ways in**: Evenmorn's boat *Sacred Sails* sails to the isle on Mondays and Thursdays, and a signal brazier on
-  Evenmorn's beach calls a rowboat any day.
+This repository is also the model for a mod repository of your own: press **Use this template** on GitHub, or run
+`oymap mod new` in an OpenYAMM checkout, which writes the same layout. Its source of truth is
+`examples/mods/bloodmoon_isle/` in the OpenYAMM repository, copied here by `sync_demo_repo.sh` there.
 
-It is OpenYAMM's example content mod (`format: 2`, content API 1.0): everything in it was made with Map Studio and
-the content mod format. Its sources (the Map Studio projects and the packing script) are in the game's repository
-under `examples/mods/bloodmoon_isle/`; this repository publishes the mod as a modder would.
+## Layout
 
-Registry page: https://pjasicek.github.io/openyamm-mods/mods/bloodmoon_isle/
+Keep the OpenYAMM repository checked out beside this one (`../openyamm`, or set `OPENYAMM`):
+
+```
+AGENTS.md, CLAUDE.md     point an agent at ../openyamm/devdocs/modding/README.md, the modding guide
+pack.sh                  builds the Map Studio projects into mods/bloodmoon_isle/
+studio/isle/, house/     the Map Studio projects of the island and the dungeon, each with a README
+mods/enabled.yml         turns the mod on for tests and test runs
+mods/bloodmoon_isle/     the mod itself, what players install: mod.yml, listing.yml, maps/, tables/, assets/
+tests/bloodmoon_isle.yml the headless scenario that plays the mod from the boat to the quest's reward
+dist/                    release ZIPs (not committed)
+```
 
 ## Install
 
-From the game: the Mods screen's Browse tab lists it (with the OpenYAMM release that ships the mod browser).
+Download `bloodmoon_isle-<version>.zip` from the
+[releases](https://github.com/pjasicek/openyamm-mod-bloodmoon-isle/releases) and unpack it into the `mods` folder of
+your OpenYAMM user data folder, so that `mods/bloodmoon_isle/mod.yml` exists. Switch it on in the game's Mods screen (or add `bloodmoon_isle` to `mods/enabled.yml`) and start a new MM7 game.
+Evenmorn Island's boat sails to the isle on Mondays and Thursdays; the brazier on Evenmorn's beach calls a rowboat.
 
-By hand:
+## Build, test, release
 
-1. Download `bloodmoon_isle-1.0.0.zip` from the [releases](https://github.com/pjasicek/openyamm-mod-bloodmoon-isle/releases).
-2. Unpack it into the `mods` folder of your OpenYAMM user data folder, so that the folder
-   `mods/bloodmoon_isle/` holds `mod.yml`.
-3. Switch it on: add `bloodmoon_isle` to `mods/enabled.yml`, or use the Mods screen.
-4. Start a new MM7 game. The isle's boat leaves from Evenmorn Island. A save made with the mod loads only with it.
-
-## Make a release
+From this folder, with the game and Map Studio built in `../openyamm`:
 
 ```sh
-python3 pack.py
+bash pack.sh                                                     # rebuild the maps into the mod
+../openyamm/openyamm-studio/build/oymap mod check mods/bloodmoon_isle --assets ../openyamm/assets_dev --mods mods
+../openyamm/build/game/openyamm --headless-run-scenario "$PWD/tests/bloodmoon_isle.yml" --scenario-no-color
+../openyamm/openyamm-studio/build/oymap mod zip mods/bloodmoon_isle --out dist
 ```
 
-writes `dist/bloodmoon_isle-<version>.zip` with one root folder, `bloodmoon_isle/`, and prints its SHA-256. Entries
-are sorted and every timestamp is fixed, so the same files always give the same ZIP. Attach it to a GitHub release
-(`gh release create v<version> dist/bloodmoon_isle-<version>.zip`) and submit it to the
-[registry](https://github.com/pjasicek/openyamm-mods/issues/new?template=submit-mod.yml); see the registry's
-[CONTRIBUTING.md](https://github.com/pjasicek/openyamm-mods/blob/main/CONTRIBUTING.md). Submissions open with the
-OpenYAMM release that ships the in-game mod browser; the modding guide is
-[devdocs/modding](https://github.com/pjasicek/openyamm/tree/main/devdocs/modding), published with the next release.
-
-## Files
-
-- `bloodmoon_isle/mod.yml`: the manifest (worlds, id ranges, tables, maps).
-- `bloodmoon_isle/listing.yml` and `listing/`: how the mod presents itself in the game and the registry.
-- `bloodmoon_isle/maps/`, `tables/`, `assets/`: the maps, records and terrain files.
-- `pack.py`: the reproducible ZIP.
+The ZIP's bytes depend only on the mod's files. A release is `gh release create v<version> dist/<zip>`, then
+`python3 ../openyamm/tools/mod_submit.py mods/bloodmoon_isle` fills in the
+[registry](https://mods.jasicek.net/)'s submission form. The whole flow is in the modding guide.

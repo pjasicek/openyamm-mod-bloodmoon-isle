@@ -2,7 +2,7 @@
 # Bakes the lighting of one of the mod's maps with Blender and keeps the bake as a source beside its project, in
 # studio/<project>/bake/ (<map>.lighting, its recipe <map>.bake.json, an outdoor map's .lamps and .landshade), where
 # pack.sh checks it against the packed map and copies it into mods/bloodmoon_isle/maps/. Written by `oymap mod new`;
-# devdocs/modding/MAPS.md "Lighting" in the OpenYAMM repository explains the bake and its profile.
+# docs/modding/MAPS.md "Lighting" in the OpenYAMM repository explains the bake and its profile.
 #
 #   bash bake.sh <project> [baker arguments]      # --samples 16 for a draft
 #

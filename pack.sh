@@ -3,7 +3,7 @@
 # `oymap mod pack --format 2`: each map with its scene, script and companions (maps/), the maps' map_stats and
 # bolster_maps rows (tables/maps.yml, tables/bolster_maps.yml), an outdoor map's terrain materials and sky theme.
 # mod.yml and the tables written by hand are kept; the pack names what mod.yml fails to declare. Builds go to output/
-# (git-ignored). Written by `oymap mod new`; devdocs/modding/README.md in the OpenYAMM repository explains it.
+# (git-ignored). Written by `oymap mod new`; docs/modding/README.md in the OpenYAMM repository explains it.
 #
 #   bash pack.sh
 #

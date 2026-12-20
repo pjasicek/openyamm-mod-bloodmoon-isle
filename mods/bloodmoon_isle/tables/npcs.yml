@@ -2,7 +2,7 @@
 # added to an NPC of the game: attach fills a free topic place and never touches the ones there.
 - number: 7001
   name: Sister Vela
-  portrait: 1153
+  portrait: 791
   house: 2001
   title: Moon Seer
 # Ysolde the moon hunter waits in Evenmorn Island's tavern, The Laughing Monk (house 247 of the game); she joins the

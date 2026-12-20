@@ -261,8 +261,27 @@ structures:
     kind: stone_ring
     at: [73, 63]
     title: Blood-stained altar
-    effects:
-      - text: The stone is wet and warm. Something was offered here tonight.
+    # The handler's own Lua (mod Lua API: evt.AskQuestion, the PlayerBit family, mod.ref, mod.get/mod.set). Naming
+    # continueStep makes the handler take the step a question continues at, naming eventId gives it its own number:
+    # the first click asks, the answer runs the handler again at step 1 (any other answer) or 2 (a right answer).
+    # The mark is player bit 51520 (mod.yml idRanges player_bits, alias moon_mark): each character once.
+    lua: |
+      local mark = PlayerBit(mod.ref("player_bits", "moon_mark"))
+      if IsPlayerBitSet(mark) then
+          evt.StatusText("The Blood Moon has marked you already. The stone is cold under your hand.", 4)
+      elseif continueStep == 2 then
+          SetPlayerBit(mark)
+          AddValue(BaseMight, 5)
+          mod.set("altar_marks", mod.get("altar_marks", 0) + 1)
+          evt.StatusText("The stone drinks your blood. The Blood Moon's mark burns on your wrist: +5 Might.", 5)
+      elseif continueStep == 1 then
+          evt.StatusText("You step back from the altar.", 3)
+      else
+          evt.AskQuestion(eventId, 1, 0, 2,
+              "The stone is wet and warm. Something was offered here tonight. Offer your own blood to the Blood Moon (Yes/No)?",
+              {"yes", "y", "ano"})
+      end
+    notes: "A yes/no question (evt.AskQuestion, typed answers), then the Blood Moon's mark once for each character (a PlayerBit of the mod's range) for +5 Might."
     lintel: false
     altar: [192, 128, 96]
   - id: thing:camp_chest
@@ -283,8 +302,10 @@ structures:
 actors:
   - {id: actor:door_guards, monster: Cleric of the Moon, at: [66, 65], count: 2, spread: 0.6, group: 7, hostile: true}
 sounds:
-  - {id: sound:surf_north, at: [64, 43], sound: lt waves loop.wav, radius: 4000, inner_radius: 1500, volume: 0.6}
-  - {id: sound:surf_south, at: [64, 78], sound: lt waves loop.wav, radius: 4000, inner_radius: 1500, volume: 0.5}
+  - {id: sound:surf_north, at: [64, 43], sound: bloodmoon_isle_surf, radius: 4000, inner_radius: 1500, volume: 0.6}
+  - {id: sound:surf_south, at: [64, 78], sound: bloodmoon_isle_surf, radius: 4000, inner_radius: 1500, volume: 0.5}
+  - {id: sound:surf_west, at: [44, 62], sound: bloodmoon_isle_surf, radius: 4000, inner_radius: 1500, volume: 0.5}
+  - {id: sound:surf_east, at: [84, 62], sound: bloodmoon_isle_surf, radius: 4000, inner_radius: 1500, volume: 0.5}
 relations:
   - {of: [214, 215, 216], toward: party, relation: hostile}
   - {of: [397, 398, 399, 421, 422, 423], toward: 214, relation: friendly, both_ways: true}

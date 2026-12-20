@@ -21,5 +21,7 @@ containers:
 map_vars:
   once.evt:arrival_text: 0
 sounds:
+  sound:surf_east: 4
   sound:surf_north: 1
   sound:surf_south: 2
+  sound:surf_west: 3

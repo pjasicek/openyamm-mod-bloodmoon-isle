@@ -44,7 +44,7 @@ mist:
     drift: [10, 4]
 ambient_sounds:
   - key: 1
-    sound: lt waves loop.wav
+    sound: bloodmoon_isle_surf
     position: [0, 10752, 64]
     inner_radius: 1500
     outer_radius: 4000
@@ -52,8 +52,24 @@ ambient_sounds:
     loop: true
     start_on: true
   - key: 2
-    sound: lt waves loop.wav
+    sound: bloodmoon_isle_surf
     position: [0, -7168, 64]
+    inner_radius: 1500
+    outer_radius: 4000
+    volume: 0.5
+    loop: true
+    start_on: true
+  - key: 3
+    sound: bloodmoon_isle_surf
+    position: [-10240, 1024, 64]
+    inner_radius: 1500
+    outer_radius: 4000
+    volume: 0.5
+    loop: true
+    start_on: true
+  - key: 4
+    sound: bloodmoon_isle_surf
+    position: [10240, 1024, 64]
     inner_radius: 1500
     outer_radius: 4000
     volume: 0.5

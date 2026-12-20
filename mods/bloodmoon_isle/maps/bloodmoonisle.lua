@@ -25,8 +25,23 @@ RegisterEvent(5, "Sail back to Evenmorn Island", function()
 end, "Sail back to Evenmorn Island")
 
 -- evt:thing:stone_ring
-RegisterEvent(6, "Blood-stained altar", function()
-    evt.StatusText("The stone is wet and warm. Something was offered here tonight.", 6)
+RegisterEvent(6, "Blood-stained altar", function(continueStep)
+    local eventId = 6
+    local mark = PlayerBit(mod.ref("player_bits", "moon_mark"))
+    if IsPlayerBitSet(mark) then
+        evt.StatusText("The Blood Moon has marked you already. The stone is cold under your hand.", 4)
+    elseif continueStep == 2 then
+        SetPlayerBit(mark)
+        AddValue(BaseMight, 5)
+        mod.set("altar_marks", mod.get("altar_marks", 0) + 1)
+        evt.StatusText("The stone drinks your blood. The Blood Moon's mark burns on your wrist: +5 Might.", 5)
+    elseif continueStep == 1 then
+        evt.StatusText("You step back from the altar.", 3)
+    else
+        evt.AskQuestion(eventId, 1, 0, 2,
+            "The stone is wet and warm. Something was offered here tonight. Offer your own blood to the Blood Moon (Yes/No)?",
+            {"yes", "y", "ano"})
+    end
 end, "Blood-stained altar")
 
 -- evt:thing:camp_chest

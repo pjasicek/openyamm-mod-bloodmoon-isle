@@ -1041,3 +1041,11 @@ ambient_sounds:
     volume: 0.37
     loop: true
     start_on: true
+  - key: 3
+    sound: bloodmoon_isle_moon_hum
+    position: [0, 352, -448]
+    inner_radius: 300
+    outer_radius: 1100
+    volume: 0.45
+    loop: true
+    start_on: true

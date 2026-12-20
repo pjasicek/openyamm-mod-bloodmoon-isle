@@ -54,6 +54,7 @@ floors:
 sounds:
   - {id: sound:drip, room: room:well, at: [0, 0], sound: drip03, radius: 1280, volume: 0.42, wait: [3, 8]}
   - {id: sound:fountain, room: room:mirror, at: [-1696, 0], sound: 7fountain, radius: 1000, volume: 0.37}
+  - {id: sound:ossuary_hum, room: room:well, at: [0, 352], sound: bloodmoon_isle_moon_hum, radius: 1100, inner_radius: 300, volume: 0.45}
 lights:
   - id: light:abyss
     room: room:court

@@ -210,6 +210,11 @@ msgctxt "decoration:5001.hint"
 msgid "Altar of the Blood Moon"
 msgstr "Oltář krvavého měsíce"
 
+#: tables/decorations.yml:10
+msgctxt "decoration:5002.hint"
+msgid "Ruined arch"
+msgstr "Zřícený oblouk"
+
 #: tables/placed_monster_names.yml:4
 msgctxt "placed_name:2001.name"
 msgid "Abbot Corvin"
@@ -223,6 +228,11 @@ msgstr "Zapalte signální oheň: loďka na Ostrov krvavého měsíce"
 #: scripts/revenant.lua:15
 msgid "Abbot Corvin falls, and the red light in the ossuary fades."
 msgstr "Opat Corvin padl a rudé světlo v kostnici pohasíná."
+
+#: scripts/isle.lua:10
+msgid ""
+"The keel grinds onto the shingle. The oarsman will not look up at the red moon."
+msgstr "Kýl zaskřípe o oblázky. Veslař se na rudý měsíc nepodívá."
 
 #: maps/bloodmoonisle.lua:12 maps/bloodmoonisle.lua:7
 msgid "The House of the Blood Moon"
@@ -240,29 +250,46 @@ msgstr "Odplout zpět na ostrov Evenmorn"
 msgid "Blood-stained altar"
 msgstr "Krví potřísněný oltář"
 
-#: maps/bloodmoonisle.lua:29
-msgid "The stone is wet and warm. Something was offered here tonight."
-msgstr "Kámen je vlhký a teplý. Dnes v noci tu někdo něco obětoval."
+#: maps/bloodmoonisle.lua:32
+msgid ""
+"The Blood Moon has marked you already. The stone is cold under your hand."
+msgstr "Krvavý měsíc tě už označil. Kámen je pod tvou dlaní studený."
+
+#: maps/bloodmoonisle.lua:37
+msgid ""
+"The stone drinks your blood. The Blood Moon's mark burns on your wrist: +5 Might."
+msgstr ""
+"Kámen pije tvou krev. Znamení krvavého měsíce ti pálí na zápěstí: Síla +5."
+
+#: maps/bloodmoonisle.lua:39
+msgid "You step back from the altar."
+msgstr "Ustoupíš od oltáře."
+
+#: maps/bloodmoonisle.lua:41
+msgid ""
+"The stone is wet and warm. Something was offered here tonight. Offer your own blood to the Blood Moon (Yes/No)?"
+msgstr ""
+"Kámen je vlhký a teplý. Dnes v noci tu někdo něco obětoval. Obětuješ krvavému měsíci vlastní krev (Ano/Ne)?"
 
 #: maps/bloodmoon.lua:120 maps/bloodmoon.lua:154 maps/bloodmoon.lua:46
-#: maps/bloodmoon.lua:76 maps/bloodmoon.lua:95 maps/bloodmoonisle.lua:33
-#: maps/bloodmoonisle.lua:38 maps/bloodmoonisle.lua:43
+#: maps/bloodmoon.lua:76 maps/bloodmoon.lua:95 maps/bloodmoonisle.lua:48
+#: maps/bloodmoonisle.lua:53 maps/bloodmoonisle.lua:58
 msgid "Chest"
 msgstr "Truhla"
 
-#: maps/bloodmoonisle.lua:48
+#: maps/bloodmoonisle.lua:63
 msgid "South to the House of the Blood Moon"
 msgstr "Na jih k Domu krvavého měsíce"
 
-#: maps/bloodmoonisle.lua:51
+#: maps/bloodmoonisle.lua:66
 msgid "East to the camp"
 msgstr "Na východ k táboru"
 
-#: maps/bloodmoonisle.lua:54
+#: maps/bloodmoonisle.lua:69
 msgid "North to the pier"
 msgstr "Na sever k molu"
 
-#: maps/bloodmoonisle.lua:60
+#: maps/bloodmoonisle.lua:75
 msgid "A red moon hangs over the isle. Inland, a bell tolls under the hill."
 msgstr "Nad ostrovem visí rudý měsíc. Ve vnitrozemí pod kopcem vyzvání zvon."
 
@@ -405,3 +432,6 @@ msgstr "Průduch je zavřený."
 #: maps/bloodmoon.lua:212
 msgid "The grate in the passage falls cold."
 msgstr "Mříž v chodbě vychladla."
+
+#~ msgid "The stone is wet and warm. Something was offered here tonight."
+#~ msgstr "Kámen je vlhký a teplý. Dnes v noci tu někdo něco obětoval."

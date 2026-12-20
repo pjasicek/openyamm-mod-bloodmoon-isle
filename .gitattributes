@@ -1,0 +1,6 @@
+# A save records a fingerprint of the mod's files, byte for byte, and the registry pins a release ZIP's SHA-256:
+# Git must never convert line endings in the mod (core.autocrlf on Windows would), nor in the projects and bakes its
+# maps are built from. The scripts stay LF so that bash runs them from any checkout.
+/mods/** -text
+/studio/** -text
+*.sh text eol=lf

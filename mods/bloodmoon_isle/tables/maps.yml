@@ -25,7 +25,7 @@
   encounter3_monster: Bloodmoon Ghoul
   encounter3_difficulty: 2
   encounter3_count: 1-2
-  music_track: 21
+  music_track: 100011
   environment: PLAINS
 - number: 9673
   world: mm7

@@ -72,26 +72,30 @@ was copied (the authored files only: `project.yml`, `rooms.yml`, `objects.yml`, 
      row of the placed monsters' names (`tables/placed_monster_names.yml`, 2001), so the game shows it in full; the
      group is what `scripts/revenant.lua` watches.
 
-   Studio finds these names in the mount, where `pack.sh` first stages the mod's tables (`oymap mod stage <mod>
-   --assets assets_dev --mount <mount>`). `oymap edit` reads no mount: an edit that names a mod monster needs
-   `--allow-issues`, and `oymap validate --mount` checks it.
+   Studio finds these names in the mount, where `pack.sh` (and the first command below) stages the mod's tables
+   (`oymap mod stage <mod> --assets assets_dev --mount <mount>`). `oymap edit`, `validate` and `build` read them
+   with `--mount <mount>`.
 
 `ids.lock.yml` was kept, so the dungeon keeps its event numbers (the exit is event 5).
 
 ## Build and install
 
-`bash examples/mods/bloodmoon_isle/pack.sh` does all of this and copies the results into the mod. By hand, from the
-repository root, after the isle's steps 1-5 (`../isle/README.md`) have installed `bloodmoonisle.odm` into the same
+`bash pack.sh` does all of this and copies the results into the mod. By hand, from the mod repository's root (the
+demo repository's root, or `examples/mods/bloodmoon_isle/` in the OpenYAMM checkout), with the variables of the isle's
+step 5 (`../isle/README.md`; repeated below) and after its steps 1-5 have installed `bloodmoonisle.odm` into the same
 mount:
 
 ```bash
-oy=openyamm-studio/build/oymap
-h=examples/mods/bloodmoon_isle/studio/house
-o=output/bloodmoon_isle
+OPENYAMM="$(realpath ../openyamm)"  # the OpenYAMM checkout; in it, for the example itself: "$(realpath ../../..)"
+o="$PWD/output"                      # in the OpenYAMM checkout: "$OPENYAMM/output/bloodmoon_isle", as its pack.sh
+oy="$OPENYAMM/openyamm-studio/build/oymap"
+A="$OPENYAMM/assets_dev"
+h="$PWD/studio/house"
+"$oy" mod stage mods/bloodmoon_isle --assets "$A" --mount "$o/mount"
 "$oy" fmt "$h"
-"$oy" validate "$h" --assets assets_dev --mount "$o/mount"
-"$oy" build "$h" --assets assets_dev --mount "$o/mount" --out "$o/house_build"
-"$oy" install "$h" --build "$o/house_build" --mount "$o/mount" --assets assets_dev
+"$oy" validate "$h" --assets "$A" --mount "$o/mount"
+"$oy" build "$h" --assets "$A" --mount "$o/mount" --out "$o/house_build"
+"$oy" install "$h" --build "$o/house_build" --mount "$o/mount" --assets "$A"
 ```
 
 - Always pass `--out`: without it `oymap build` writes into `$h/build/`, which is not part of the example.
@@ -109,38 +113,31 @@ o=output/bloodmoon_isle
 
 ## Lighting
 
-The mod's `maps/bloodmoon.lighting` is the bake of this BLV (`bloodmoon.blv` sha256
-`e2fc3d57beb33a17e324557dccdb9faea80129f9ec6bab7319a129bf98fa3c92`), made with this folder's `lighting.json` (world,
-map, texel size, samples, bounces, light size, ambient, the stained glass emitter; every field:
-`devdocs/INDOOR_BAKED_LIGHTING.md`, "Bake"). It stays valid while a new build gives the same bytes:
+The dungeon's bake lives in this folder's `bake/`: `bloodmoon.lighting` and its recipe `bloodmoon.bake.json`, made
+with `lighting.json` (world, map, texel size, samples, bounces, light size, ambient, the stained glass emitter; every
+field: `devdocs/INDOOR_BAKED_LIGHTING.md`, "Bake"). `pack.sh` checks the hashes the bake recorded (the packed
+`bloodmoon.blv` and `.scene.yml`, the recipe, every texture) and copies it into the mod's `maps/`, or, when one
+changed, takes it out of `maps/` (the game does not load an indoor bake of other geometry), names the changed files,
+prints the bake command and exits with status 1. To bake again after changing rooms, textures or lights (Blender
+with Cycles; the game built, since the baker asks it for the scene):
 
 ```bash
-cmp "$o/house_build/bloodmoon.blv" examples/mods/bloodmoon_isle/mods/bloodmoon_isle/maps/bloodmoon.blv
+HEAVY=16 bash bake.sh house
+bash pack.sh
 ```
 
-`pack.sh` makes this check: it keeps the `.lighting` when the bytes are equal and otherwise removes it (the game does
-not load a bake that does not match the map) and prints these commands. To bake again after changing rooms or lights
-(Blender with Cycles; the game binary must be built, since the baker asks it for the scene):
-
-```bash
-stage=$(mktemp -d "$PWD/output/bloodmoon-bake.XXXXXX")
-ln -s "$PWD/assets_source" "$stage/assets_source"
-cp -al assets_dev "$stage/assets"
-"$oy" install "$h" --build "$o/house_build" --root "$stage/assets"
-blender --background --factory-startup --python-exit-code 1 --python tools/lighting/bake_indoor.py -- \
-    --assets "$stage/assets" --profile "$h/lighting.json" --output "$stage/bake"
-cp "$stage/bake/bloodmoon.lighting" examples/mods/bloodmoon_isle/mods/bloodmoon_isle/maps/
-```
-
-The `cp -al` root shares files with `assets_dev` by hard link: never edit a file there in place. The baker finds the
-original textures through the `assets_source` link beside the root. Update the sha256 above with the new BLV's.
+`bake.sh` installs the build `pack.sh` left in its output folder's `builds/bloodmoon/` into a private asset root (a
+`cp -al` copy of `assets_dev` named `assets`, with `assets_source` linked beside it for the original textures), runs
+`tools/lighting/bake_indoor.py -- --assets <root> --profile lighting.json --output <stage>/bake` and keeps the result
+in `bake/`. The bake is deterministic: baking the same BLV again gives the same bytes (checked 2026-12-20, under a
+minute).
 
 ## Checks
 
 ```bash
-"$oy" audit bloodmoon.blv --world mm7 --assets assets_dev --mount "$o/mount" \
+"$oy" audit bloodmoon.blv --world mm7 --assets "$A" --mount "$o/mount" \
     --strict --reach --solve --dressing --lights --textures --doors
-SDL_AUDIODRIVER=dummy build/game/openyamm --user-data "$o/run_house" --asset-root assets_dev \
+SDL_AUDIODRIVER=dummy "$OPENYAMM/build/game/openyamm" --user-data "$o/run_house" --asset-root "$A" \
     --world mm7 --extra-mount "$o/mount" --headless-run-scenario "$h/playtest.yml" --scenario-no-color
 ```
 

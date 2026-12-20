@@ -5,3 +5,8 @@
   summons: x
   weather: x
   profs_max_rarity: 10
+- number: 9673
+  note: The House of the Blood Moon
+  continent: 2
+  bolster_kind: 0
+  spells: "-"

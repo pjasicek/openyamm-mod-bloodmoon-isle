@@ -104,6 +104,7 @@ lights:
 sounds:
   sound:drip: 1
   sound:fountain: 2
+  sound:ossuary_hum: 3
 decorations:
   deco:acolyte0: 0
   deco:acolyte2: 1

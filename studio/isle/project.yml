@@ -16,7 +16,7 @@ map_stats:
   trap_dice: 2
   perception_difficulty: 3
   refill_days: 336
-  music: 21
+  music: 100011
   environment: PLAINS
   lock_difficulty: 3
   slots:

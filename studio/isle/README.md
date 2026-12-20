@@ -21,12 +21,15 @@ Skeleton Warriors, Clerics of the Moon and the mod's own Blood Moon Ghouls.
 | `atmosphere.yml` | hand | sky theme, rain, daily fog chances, fog tint, ground mist |
 | `playtest.yml` | hand | headless scenario: land, walk to the door, enter the dungeon, come back, sail away |
 | `tour.yml` | hand | engine-native screenshot tour (12 shots, HUD off) |
+| `lighting.json` | hand | the outdoor bake's profile: sun direction and energies, samples, texel sizes, decoration shadows |
+| `bake/` | `../../bake.sh isle` | the accepted bake: `bloodmoonisle.lighting`, its recipe `.bake.json`, the torches' `.lamps` |
 | `ids.lock.yml` | `oymap build` | event, chest, sound and map variable numbers; keep it so numbers stay stable |
 | `.oymap/` | oymap | lock log and last-seen state; git-ignored |
 
-`bash examples/mods/bloodmoon_isle/pack.sh` runs steps 5 (all but `fmt`) and 6 for this project and the house and copies the results
-into the mod. Builds go under `output/bloodmoon_isle/`, never into this folder (a `build/` folder here is ignored by
-git and is not part of the example).
+`bash pack.sh` (from the mod repository's root, step 5) runs steps 5 (all but `fmt`) and 6 for this project and the
+house, copies the results into the mod, and checks and copies step 10's bake from `bake/`. Builds go to its output
+folder (`output/` of the mod repository; `output/bloodmoon_isle/` of the OpenYAMM checkout for the example there),
+never into this folder (a `build/` folder here is ignored by git and is not part of the example).
 
 ## Coordinates
 
@@ -50,10 +53,12 @@ Places on this map:
 
 ## Step by step
 
-Run everything from the repository root. `oymap` is `openyamm-studio/build/oymap`. Outputs go under `output/`, never
-into `assets_dev` or this folder. `tools/heavy.sh <cap GB> <command>` is our machine's optional memory guard (Linux
-with systemd; caps in AGENTS.md: 8 for an oymap build, install or audit, 6 for a game run); the commands below run
-without it.
+Run everything from the mod repository's root: the demo repository's root (a modder's copy of this example), or
+`examples/mods/bloodmoon_isle/` in the OpenYAMM checkout. Step 5 sets the variables every later step uses: `OPENYAMM`
+(the OpenYAMM checkout, where Map Studio, the game and `assets_dev` are), `oy` (Map Studio's `oymap`), `A` (the asset
+root) and `o` (the output folder). Outputs go under `$o`, never into `assets_dev` or this folder.
+`$OPENYAMM/tools/heavy.sh <cap GB> <command>` is our machine's optional memory guard (Linux with systemd; caps in
+OpenYAMM's AGENTS.md: 8 for an oymap build, install or audit, 6 for a game run); the commands below run without it.
 
 ### 1. project.yml
 
@@ -89,8 +94,8 @@ without it.
   2 (north and south halves split along row 62), because one body may not have a hole. Their inner edges follow the
   coast polygon.
 - `heights.grid`: 32 by 32 rows, `step: 4` cells, `unit: 32`. Do not edit the rows by hand. Change `COAST` and
-  `HILLS` in `make_heights.py` and run `python3 examples/mods/bloodmoon_isle/studio/isle/make_heights.py
-  examples/mods/bloodmoon_isle/studio/isle/sketch.yml`. Keep `COAST` equal to the water polygons' inner edges.
+  `HILLS` in `make_heights.py` and run `python3 studio/isle/make_heights.py studio/isle/sketch.yml`. Keep `COAST`
+  equal to the water polygons' inner edges.
 - `roads`: `pier_road` (pebbles), `shrine_road` (cobbles), `camp_path` (dirt lane); each a line of cell points.
 - `ground`: grass on the whole island, wasteland round the shrine and the camp.
 - `scatter`: dead trees `tree41`/`tree42`, `bush03`, `flower16`, rocks `7rock01`-`05` (`steep: true` puts them on
@@ -102,7 +107,8 @@ without it.
     from the Temple of the Moon, `7hhr1*`; `into` makes its door the dungeon entrance).
   - `thing:hut` (Vela's Hut: `house: 2001` enters the mod's house 2001, where Sister Vela gives the quest),
     `thing:signpost` (three arms),
-    `thing:stone_ring` (altar with a text).
+    `thing:stone_ring` (the blood-stained altar: its `lua` asks a question with `evt.AskQuestion`
+    and marks each member once with a player bit of the mod's range; mod Lua API calls such as `mod.ref` work there).
   - Three chests (`kind: chest`, `chest: {level, random_items, trapped}`).
   - Decorations: torches `dec06` (they light the road and the door at night), skull piles `sklplrev`,
     skull `7dec20`, statue `7dec54`, campfire `dec24`, cauldron `7dec03`, wood `7dec12`, barrel `7dec32`,
@@ -117,7 +123,7 @@ without it.
 
 Outdoors a decoration is drawn only if `assets_dev/engine/models/decorations.yml` binds a 3D model to its name
 (`indoor_decorations.yml` covers indoor maps only). Check before you place one:
-`grep -n "name: dec06$" assets_dev/engine/models/decorations.yml`. `sklspear`, `dec56` and `7dec24` have no outdoor
+`grep -n "name: dec06$" "$A/engine/models/decorations.yml"` (`A` as step 5 sets it). `sklspear`, `dec56` and `7dec24` have no outdoor
 binding and are invisible on this map, so they are not used.
 
 ### 4. atmosphere.yml
@@ -128,19 +134,26 @@ Install writes the sky theme into `engine/rendering/sky/sky.yml` and the rain sw
 `engine/data_tables/bolster_maps.txt` of the mount; the fog and mist go into the scene file. No table outside the
 mount needs a change.
 
-### 5. Format, validate, build, install
+### 5. Stage, format, validate, build, install
 
 ```bash
-oy=openyamm-studio/build/oymap
-i=examples/mods/bloodmoon_isle/studio/isle
-h=examples/mods/bloodmoon_isle/studio/house
-o=output/bloodmoon_isle
+OPENYAMM="$(realpath ../openyamm)"  # the OpenYAMM checkout; in it, for the example itself: "$(realpath ../../..)"
+o="$PWD/output"                      # in the OpenYAMM checkout: "$OPENYAMM/output/bloodmoon_isle", as its pack.sh
+oy="$OPENYAMM/openyamm-studio/build/oymap"
+A="$OPENYAMM/assets_dev"
+i="$PWD/studio/isle"
+h="$PWD/studio/house"
+"$oy" mod stage mods/bloodmoon_isle --assets "$A" --mount "$o/mount"
 "$oy" fmt "$i"
-"$oy" validate "$i" --assets assets_dev
-"$oy" build "$i" --assets assets_dev --out "$o/build"
-"$oy" install "$i" --build "$o/build" --mount "$o/mount" --assets assets_dev
+"$oy" validate "$i" --assets "$A" --mount "$o/mount"
+"$oy" build "$i" --assets "$A" --mount "$o/mount" --out "$o/build"
+"$oy" install "$i" --build "$o/build" --mount "$o/mount" --assets "$A"
 ```
 
+- `mod stage` writes the mod's own records (`mods/bloodmoon_isle/tables/`) into the mount's tables first: the isle's
+  surf loops (`sounds:` in `sketch.yml`) name the mod's sound `bloodmoon_isle_surf`, which only the mount has. Every
+  Studio command on this project takes the same `--mount` (also `audit`, `render` or `solve` given the project
+  folder); without it the build refuses the sound name.
 - Always pass `--out`: without it `oymap build` writes into `$i/build/`.
 - `fmt` rewrites the YAML files in Studio's order (it sorts lists by id); run it before validating.
 - `validate` prints `oymap validate: no issues` when the project is sound.
@@ -148,8 +161,8 @@ o=output/bloodmoon_isle
   `bloodmoonisle.scene.yml` (environment, fog, mist, chests, actors, sounds), `bloodmoonisle.lua` (events),
   `bloodmoonisle.walk.terrain` and `.walk.yml` (walk data), `build.json` (summary: party start, buildings with door
   position and event, named arrivals, counts). It also updates `ids.lock.yml`.
-- Expected build warnings: the boat model's coplanar and back-to-back faces (they come with Evenmorn's own boat)
-  and "not built yet: the map's terrain material file" (step 6).
+- Expected build warnings: "not built yet: the map's terrain material file" (step 6) and two counts of the boat's
+  overlapping faces, all "as the shipped model" with "0 new" (they come with Evenmorn's own boat).
 - `install` copies the map into the mount: `worlds/mm7/maps/bloodmoonisle.odm`, `.scene.yml`, `.studio.yml` (the
   named arrivals other projects can use), `worlds/mm7/events/maps/bloodmoonisle.lua`, and the rows in
   `engine/data_tables/map_stats.txt`, `engine/data_tables/bolster_maps.txt` and `engine/rendering/sky/sky.yml`.
@@ -161,7 +174,7 @@ o=output/bloodmoon_isle
 ### 6. Terrain material file (only needed in a window)
 
 ```bash
-python3 openyamm-studio/calibration/outdoor_materials.py "$i" --mount "$o/mount" --build "$o/build" \
+python3 "$OPENYAMM/openyamm-studio/calibration/outdoor_materials.py" "$i" --mount "$o/mount" --build "$o/build" \
     --preview "$o/materials_preview.png"
 ```
 
@@ -175,18 +188,22 @@ Run it again after every build. It needs python3 with PyYAML, NumPy, SciPy and P
 ### 7. Audit
 
 ```bash
-"$oy" audit bloodmoonisle.odm --world mm7 --assets assets_dev --mount "$o/mount" \
+"$oy" audit bloodmoonisle.odm --world mm7 --assets "$A" --mount "$o/mount" \
     --strict --reach --dressing --textures --doors
 ```
 
-Expected: five errors, all on `thing:boat` (three `geometry.coplanar`, two `faces.back_to_back`, from Evenmorn's
-own boat model), so the exit status is 1; nothing else but `info dressing.outdoor`. A `dressing.wall` warning means
+Expected: exit status 0, with five infos on `thing:boat` (three `geometry.coplanar`, two `faces.back_to_back`,
+each "as the shipped model ... of out09.odm, which the structure copies": Evenmorn's own boat brings them, and the
+audit compares the copy with it face by face through the `model_copies` of the mount's `bloodmoonisle.studio.yml`)
+and `info dressing.outdoor`. The mod carries the same list alone in `maps/bloodmoonisle.model_copies.yml` (written by
+`oymap mod pack`; the game does not read it), so the audit of the map installed from a release ZIP, without the
+`.studio.yml`, gives the same five infos when that file lies beside the map in the mount. A `dressing.wall` warning means
 a barrel or chest stands too far from a house wall (within 240 is right).
 
 ### 8. Headless playtest
 
 ```bash
-SDL_AUDIODRIVER=dummy build/game/openyamm --user-data "$o/run_isle" --asset-root assets_dev \
+SDL_AUDIODRIVER=dummy "$OPENYAMM/build/game/openyamm" --user-data "$o/run_isle" --asset-root "$A" \
     --world mm7 --extra-mount "$o/mount" --headless-run-scenario "$i/playtest.yml" --scenario-no-color
 ```
 
@@ -200,11 +217,11 @@ hostiles near the route. Helpers: `click(<event>)`, `loot_chest(<event>)` in `pl
 ### 9. Screenshot tour
 
 ```bash
-mkdir -p "$PWD/$o/shots"
-sed "s|@OUTPUT@|$PWD/$o/shots|" "$i/tour.yml" > "$PWD/$o/shots/tour.yml"
-SDL_AUDIODRIVER=dummy tools/run_game.sh --isolated isle_tour --world mm7 --map bloodmoonisle.odm \
-    --assets assets_dev --extra-mount "$o/mount" --warmup 3 --seconds 150 \
-    --set video.vsync=true --set "debug.screenshot_tour_path=$PWD/$o/shots/tour.yml"
+mkdir -p "$o/shots"
+sed "s|@OUTPUT@|$o/shots|" "$i/tour.yml" > "$o/shots/tour.yml"
+SDL_AUDIODRIVER=dummy "$OPENYAMM/tools/run_game.sh" --isolated isle_tour --world mm7 --map bloodmoonisle.odm \
+    --assets "$A" --extra-mount "$o/mount" --warmup 3 --seconds 150 \
+    --set video.vsync=true --set "debug.screenshot_tour_path=$o/shots/tour.yml"
 ```
 
 The tour turns the HUD off (`render hud off`), sets 13:00 and takes twelve shots: pier, two overviews, the shrine
@@ -212,12 +229,49 @@ door from the road and close up, the camp twice, an aerial view from the north, 
 and the two ghoul packs at 13:00.
 Shot positions are map units; `yaw` is radians (0 east, -1.5708 south). Look at every shot: nothing floating or
 sunk, the door and roads visible. Views from far away or high up show a strong haze; ground-level views are clear.
+Use `--mods "$PWD/mods"` instead of `--extra-mount` to see the map as the mod ships it, with its bake.
+
+### 10. Lighting bake
+
+```bash
+HEAVY=16 bash bake.sh isle
+bash pack.sh
+```
+
+`bake.sh` makes a private asset root (`cp -al` of OpenYAMM's `assets_dev` into `$o/bake-isle.XXXXXX/assets`, with
+`assets_source` linked beside it), installs the isle's build from `$o/builds/bloodmoonisle/` there
+(`oymap install --root`), runs `tools/lighting/bake_outdoor.py` with `lighting.json`, then `bake_lamps.py` on the bake
+as installed in that root, and keeps `bloodmoonisle.lighting`, `.bake.json` and `.lamps` in `bake/`. `pack.sh` then
+checks them against the packed map and copies them into the mod's `maps/`, where the game reads a new map's bake.
+Blender with Cycles and the game built (`$OPENYAMM/build/game/openyamm`) are needed; the bake takes under a minute
+at 64 samples on 16 threads, and the stage can be deleted afterwards.
+
+The profile started from `tools/lighting/baked_outdoors/profiles/mm6_oute3.yml`:
+
+- `azimuth: 150`, `elevation: 35`: a low sun from the west-north-west, a late-day light for the red `ashen` sky. It
+  lights the shrine's north door and portico (the view from the pier and the road), the west slopes and the west
+  gables, and throws long shadows east-south-east. The sky draws the setting sun in the west, so dusk agrees with the
+  bake; in the morning the sky's sun is in the east while the shadows still fall east (one fixed direction all day).
+- `sun_energy: 3.0` (2.6 on shipped maps): a sun at 35 degrees lights flat ground less than one at 45, so the ground
+  keeps about the brightness of a shipped baked map. `sky_energy: 0.35` as shipped.
+- `decoration_shadows: true`: the dead trees, rocks, skull piles and the other static decorations cast into the
+  ground. The six decoration lights (four torches `dec06`, the campfire `dec24`, the cauldron `7dec03`) become the
+  lamps file; their pools no longer flicker.
+- The sky theme tints the light in play (`ashen` warms the sun); the bake holds no colour.
+
+The bake reports `BLACK OPEN FACES 0`. A change to the map, its scene (a moved decoration), its textures or the
+decoration models makes the bake stale; `pack.sh` then takes it out of the mod, names the changed files and prints
+this step's command. Before and after shots of the bake: the tour above with dusk (19:40) and morning (08:00) shots
+added; the bake changed the shrine's lit north front, the boat's shaded east side, the rock and tree shadows, and
+dusk and night, which read lighter and clearer than the runtime lighting (the cobbled road was black at night).
 
 ## Checks run on 2026-12-20
 
-- `oymap validate`: no issues. `oymap build`: built with the 4 expected warnings. `oymap install`: done.
-- Audit: the five boat errors described in step 7, nothing else.
+- `oymap validate`: no issues. `oymap build`: built with the 3 expected warnings. `oymap install`: done.
+- Audit: exit status 0, the five boat infos described in step 7, nothing else.
 - Headless playtest: 27 of 27 steps passed.
 - Tour: twelve shots looked at; decorations stand on the ground, the shrine door and the roads are visible, the
   ghouls stand at their markers.
-- Not done: an outdoor lighting bake (`tools/lighting/bake_outdoor.py`); the map uses the game's runtime lighting.
+- Lighting bake (step 10): 64 samples, no black open faces, 6 lamps; `pack.sh` keeps it while the map, scene and
+  their sources are unchanged. A 21-shot desktop tour at noon, dusk, morning and night was compared with the
+  unbaked map: no dark terrain, no shadow seams, the boat clean.

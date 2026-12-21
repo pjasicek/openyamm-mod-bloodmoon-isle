@@ -80,6 +80,11 @@ fi
 stage="$(mktemp -d "$out/bake-$project.XXXXXX")"
 ln -s "$core/assets_source" "$stage/assets_source"
 cp -al "$core/assets_dev" "$stage/assets"
+# The game reads the desktop cook for scene export. Blender reads the x4 PNG for lighting.
+faces="$here/mods/bloodmoon_isle/assets/textures_x4"
+if [[ -d "$faces" ]]; then
+    cp -al "$faces" "$stage/assets/engine/"
+fi
 "$oy" install "$studio" --build "$build" --root "$stage/assets"
 
 ${heavy[@]+"${heavy[@]}"} "$blender" --background --factory-startup --python-exit-code 1 \

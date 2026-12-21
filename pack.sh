@@ -9,7 +9,7 @@
 #
 # OPENYAMM=<core checkout> says where the core is (default: ../openyamm, from this folder when relative). Needs Map Studio
 # built there (openyamm-studio/build.sh), python3 with PyYAML, NumPy and Pillow (and SciPy for an outdoor project) and,
-# once the mod has models or portraits to cook, the core's texture cooker (cmake --build build --target
+# once the mod has art to cook, the core's texture cooker (cmake --build build --target
 # openyamm_model_texture_cook).
 set -euo pipefail
 
@@ -33,8 +33,8 @@ if [[ ! -x "$oy" ]]; then
     exit 1
 fi
 
-# The mod's art cooked for desktop and Android (tools/cook_mod.py, TEXTURES_AND_PROPS.md "Cooking"): the textures of
-# the models tools/install_model.py --mod installed and its portrait face sets. What is cooked already is skipped.
+# Add only PNG masters for dungeon and building faces in assets/textures_x4/. The cooker makes both
+# desktop and mobile textures, including installed models, portrait sets and loading pictures.
 python3 "$core/tools/cook_mod.py" "$mod"
 
 if (( ${#projects[@]} == 0 )); then
